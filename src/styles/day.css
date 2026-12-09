@@ -1,0 +1,88 @@
+/* الساعة: الكائن التفاعلي الوحيد في الموقع. */
+.dial {
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
+  gap: clamp(26px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(18px, 2.4vw, 30px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.dial__clock { position: relative; display: grid; place-items: center; }
+.dial__svg { width: 100%; height: auto; touch-action: none; cursor: grab; border-radius: 50%; }
+.dial__svg:active { cursor: grabbing; }
+.dial__svg:focus-visible { outline: none; box-shadow: var(--ring); }
+.dial__face { fill: var(--bg-alt); stroke: var(--border); stroke-width: 1; }
+.dial__ring { fill: none; stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 6; }
+.dial__tick { stroke: var(--text-soft); stroke-width: 1.4; opacity: .5; transition: opacity .2s var(--ease), stroke-width .2s var(--ease); }
+.dial__tick.is-on { stroke: var(--accent); stroke-width: 2.6; opacity: 1; }
+.dial__hand { stroke: var(--primary); stroke-width: 3; stroke-linecap: round; transition: x2 .35s var(--ease), y2 .35s var(--ease); }
+.dial__pin { fill: var(--primary); }
+.dial__knob { fill: var(--accent); stroke: var(--surface); stroke-width: 3; transition: cx .35s var(--ease), cy .35s var(--ease); }
+
+.dial__readout {
+  position: absolute;
+  inset-block-start: 21%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+}
+.dial__time { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: .01em; }
+.dial__count { font-size: .72rem; color: var(--text-soft); }
+
+.dial__panel { display: flex; flex-direction: column; gap: var(--space-3); }
+.dial__title { margin: 0; font-size: clamp(1.2rem, 2.2vw, 1.6rem); }
+.dial__text { margin: 0; font-size: .92rem; color: var(--text-soft); max-width: 52ch; }
+.dial__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.dial__chips li { padding: 3px 11px; font-size: .74rem; color: var(--primary); background: var(--primary-soft); border-radius: var(--pill); }
+
+.dial__energy { display: flex; align-items: center; gap: 10px; font-size: .76rem; color: var(--text-soft); }
+.dial__energy > span { min-width: 8ch; }
+.dial__energy strong { font-size: .76rem; color: var(--text); }
+.dial__bar { flex: 1; height: 6px; background: var(--surface-3); border-radius: var(--pill); overflow: hidden; }
+.dial__bar i { display: block; height: 100%; background: var(--accent); border-radius: var(--pill); transition: width .35s var(--ease); }
+
+.dial__nav { display: flex; gap: var(--space-2); }
+.dial__nav button {
+  padding: 7px 14px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+  cursor: pointer;
+  transition: background-color .2s var(--ease);
+}
+.dial__nav button:hover { background: var(--surface-2); }
+.dial__hint { margin: 0; font-size: .74rem; color: var(--text-soft); }
+
+.dial--compact .dial__title { font-size: 1.15rem; }
+.dial--compact .dial__text { font-size: .88rem; }
+
+/* قائمة اليوم كاملة تحت الساعة */
+.moments { margin: 0; padding: 0; list-style: none; display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.moments__title { margin: 0 0 var(--space-5); font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.moments__item { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: var(--space-4); align-items: start; padding: var(--space-4) var(--space-5); background: var(--surface); }
+.moments__time { font-family: var(--font-display); font-size: 1rem; color: var(--accent); }
+.moments__item h3 { margin: 0 0 4px; font-size: 1rem; }
+.moments__item p { margin: 0; font-size: .88rem; color: var(--text-soft); }
+.moments__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.moments__chips li { padding: 2px 9px; font-size: .7rem; color: var(--primary); background: var(--primary-soft); border-radius: var(--pill); }
+.moments__energy { font-size: .78rem; font-weight: 700; color: var(--text-soft); }
+
+@media (max-width: 860px) {
+  .dial { grid-template-columns: 1fr; }
+  .dial__clock { max-width: 340px; margin-inline: auto; }
+  .moments__item { grid-template-columns: 64px minmax(0, 1fr); }
+  .moments__energy { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dial__hand, .dial__knob, .dial__bar i, .dial__tick { transition: none; }
+}
