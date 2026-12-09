@@ -1,9 +1,25 @@
+import { useEffect } from "react";
 import { useLang } from "../hooks/useLang.jsx";
 import "../styles/chrome.css";
 
 export default function WhatsAppFloat() {
   const { t } = useLang();
   const site = t.site;
+
+  useEffect(() => {
+    const sync = () => {
+      document.body.classList.toggle("wa-float-off", window.scrollY < window.innerHeight * 0.55);
+    };
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    return () => {
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+      document.body.classList.remove("wa-float-off");
+    };
+  }, []);
+
   return (
     <a
       className="wa-float"

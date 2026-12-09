@@ -33,37 +33,7 @@ export const content = {
     "titleAccent": "the child's question",
     "text": "A nursery and language school for ages 2 to 11 in Alexandria. Twelve children per class, a teacher who knows every name, and a day balanced between numbers, play and reading.",
     "primaryCta": "Book a school visit",
-    "secondaryCta": "Message us on WhatsApp",
-    "imageAlt": "Children walking into school with their backpacks in the morning",
-    "imageAlt2": "A group of children laughing together in the yard",
-    "cardTitle": "Sunday visits",
-    "cardText": "10 AM to 12 PM, by appointment",
-    "ratingLabel": "Parent rating",
-    "stats": [
-      {
-        "value": "2–11",
-        "label": "Years: nursery to Grade 6"
-      },
-      {
-        "value": "12",
-        "label": "Children per class, maximum"
-      },
-      {
-        "value": "1:6",
-        "label": "Teacher to child ratio in nursery"
-      },
-      {
-        "value": "2016",
-        "label": "Year the school opened"
-      }
-    ],
-    "ticker": [
-      "Admissions open for 2026 / 2027",
-      "School visits on Sunday and Wednesday",
-      "10% sibling discount",
-      "Open day, Saturday 12 December",
-      "Twelve children per class, maximum"
-    ]
+    "secondaryCta": "Message us on WhatsApp"
   },
   "stages": {
     "eyebrow": "Stages",
@@ -71,7 +41,7 @@ export const content = {
     "subtitle": "From the first morning in nursery to the last primary year, the day changes with the child. Here is a quick look before you visit.",
     "ageLabel": "Ages",
     "sizeLabel": "Class size",
-    "ratioLabel": "Teacher : child",
+    "ratioLabel": "Teacher ratio",
     "detail": "Stage details",
     "cta": "Book a visit",
     "note": "Not sure which stage your child belongs in? We settle it with you during the visit, based on age and level.",
@@ -81,7 +51,7 @@ export const content = {
         "name": "Nursery",
         "age": "2 – 4 years",
         "size": "12 children",
-        "ratio": "1 : 6",
+        "ratio": "1 teacher for 6 children",
         "text": "Guided play, stories and independence. Children learn to say what they think, wait their turn, and ask for help with words instead of tears.",
         "tags": [
           "Free play",
@@ -96,7 +66,7 @@ export const content = {
         "name": "Kindergarten",
         "age": "4 – 6 years",
         "size": "16 children",
-        "ratio": "1 : 8",
+        "ratio": "1 teacher for 8 children",
         "text": "Letters and numbers through play, phonics in Arabic and English, and real preparation for primary: stay in your place, listen, write your name.",
         "tags": [
           "Phonics",
@@ -111,7 +81,7 @@ export const content = {
         "name": "Primary",
         "age": "6 – 11 years",
         "size": "20 children",
-        "ratio": "1 : 12",
+        "ratio": "1 teacher for 12 children",
         "text": "A language-school curriculum with term projects, plus small support groups in reading and maths. Children learn to work in a team and present their own work.",
         "tags": [
           "Language curriculum",
@@ -466,5 +436,5 @@ export const content = {
     "heroMain": "hero-morning.jpg",
     "heroSecond": "hero-laughing.jpg",
     "wide": "class-wide.jpg"
-  },
+  }
 };
