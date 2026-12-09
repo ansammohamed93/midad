@@ -467,5 +467,4 @@ export const content = {
     "heroSecond": "hero-laughing.jpg",
     "wide": "class-wide.jpg"
   },
-  "demo": "This site is a concept demo: the copy and the photographs come from an earlier build, and the numbers and hours are placeholder. It exists to show the design and the code, not a real school."
 };

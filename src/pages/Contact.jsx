@@ -1,6 +1,7 @@
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 import { photo } from "../content/photos.js";
+import Contacts from "../components/Contacts.jsx";
 import "../styles/pages.css";
 
 export default function Contact() {
@@ -28,12 +29,8 @@ export default function Contact() {
                 <dd>{site.address}</dd>
               </div>
               <div>
-                <dt>{c.phoneTitle}</dt>
-                <dd><a href={site.phoneHref} dir="ltr">{site.phone}</a></dd>
-              </div>
-              <div>
-                <dt>{c.emailTitle}</dt>
-                <dd><a href={"mailto:" + site.email}>{site.email}</a></dd>
+                <dt>{t.footer.contactTitle}</dt>
+                <dd><Contacts site={site} labels={{ whatsapp: t.common.whatsapp, call: t.common.call, email: c.emailTitle, map: c.mapCta }} /></dd>
               </div>
               <div>
                 <dt>{c.hoursTitle}</dt>
@@ -51,7 +48,6 @@ export default function Contact() {
             </dl>
             <p className="contactcard__note">{c.note}</p>
             <div className="contactcard__actions">
-              <a href={site.map} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">{c.mapCta}</a>
               <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn--primary">{t.common.whatsapp}</a>
             </div>
           </div>

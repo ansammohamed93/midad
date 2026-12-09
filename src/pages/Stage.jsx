@@ -36,7 +36,7 @@ export default function Stage() {
         <dl className="stagedetail__facts">
           <div>
             <dt>{t.stages.ageLabel}</dt>
-            <dd dir="auto">{stage.age}</dd>
+            <dd>{stage.age}</dd>
           </div>
           <div>
             <dt>{t.stages.sizeLabel}</dt>
@@ -44,7 +44,7 @@ export default function Stage() {
           </div>
           <div>
             <dt>{t.stages.ratioLabel}</dt>
-            <dd dir="ltr">{stage.ratio}</dd>
+            <dd>{stage.ratio}</dd>
           </div>
         </dl>
 

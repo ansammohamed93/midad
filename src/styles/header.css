@@ -76,7 +76,7 @@
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--pill);
+  border-radius: 2px;
   cursor: pointer;
 }
 .header__icon--round { min-width: 36px; border-radius: 50%; }
@@ -88,7 +88,7 @@
   height: 36px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 2px;
   cursor: pointer;
 }
 .header__burger span { display: block; width: 16px; height: 2px; margin: 3px auto; background: var(--text); border-radius: 2px; }
@@ -114,9 +114,10 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
-    padding: var(--space-4) var(--gutter) var(--space-5);
-    background: var(--bg);
-    border-block-end: 1px solid var(--border);
+    padding: 18px var(--gutter) 26px;
+    background: var(--paper);
+    border-block-end: 1px solid var(--line);
+    box-shadow: 0 22px 40px -32px rgba(9, 14, 24, .55);
   }
   .header__nav.is-open { display: flex; }
   .header__burger { display: block; }

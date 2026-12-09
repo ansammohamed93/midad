@@ -1,6 +1,4 @@
-/* حاجات ثابتة: زر واتساب وإشعار الديمو اللي بييجي آخر الصفحة. */
-.wa-float { transition: opacity .25s var(--ease), transform .25s var(--ease); }
-body.wa-float-off .wa-float { opacity: 0; pointer-events: none; transform: translateY(10px); }
+/* زر واتساب العائم وأيقونات التواصل. */
 .wa-float {
   position: fixed;
   inset-block-end: 14px;
@@ -8,25 +6,30 @@ body.wa-float-off .wa-float { opacity: 0; pointer-events: none; transform: trans
   z-index: 90;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  color: #fff;
-  background: #1faa55;
+  width: 46px;
+  height: 46px;
+  color: var(--paper);
+  background: var(--ink);
   border-radius: 50%;
-  box-shadow: 0 16px 30px -16px rgba(31, 170, 85, .8);
-  transition: transform .2s var(--ease);
+  transition: transform .2s var(--ease), opacity .25s var(--ease);
 }
 .wa-float:hover { transform: scale(1.05); }
+body.wa-float-off .wa-float { opacity: 0; pointer-events: none; transform: translateY(10px); }
 
-.demo-notice {
-  margin: 0;
-  padding: 14px var(--gutter) 74px;
-  font-size: 11.5px;
-  line-height: 1.7;
-  text-align: center;
-  color: var(--text-soft);
-  background: var(--bg-alt);
-  border-block-start: 1px solid var(--border);
+.contacts { display: flex; flex-wrap: wrap; gap: 10px; }
+.contacts__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: color .25s var(--ease), background-color .25s var(--ease), border-color .25s var(--ease);
 }
-@media (min-width: 560px) { .demo-notice { padding-block-end: 18px; } }
-@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }
+.contacts__btn:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.contacts__btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.contacts__btn--whatsapp svg { fill: currentColor; stroke: none; }
+.footer__col .contacts { margin-block-start: 4px; }
+
+@media (prefers-reduced-motion: reduce) { .wa-float, .contacts__btn { transition: none; } }

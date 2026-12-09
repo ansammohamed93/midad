@@ -1,29 +1,35 @@
-/* لوحة الألوان كلها هنا. غيّر قيمة واحدة والموقع كله يتبعها. */
+/* مِداد: ورق طباشير، حبر غامق، ولمسة كورال واحدة. */
 :root {
   color-scheme: light;
 
-  --font-body: "Cairo", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-display: "Fraunces", "Amiri", Georgia, serif;
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Noto Kufi Arabic", "Segoe UI", system-ui, sans-serif;
 
-  /* ورق كريمي، حبر أزرق غامق، وأوكر دافي */
-  --bg: #faf6ee;
-  --bg-alt: #f2ece0;
-  --surface: #fffdf8;
-  --surface-2: #f1ebdd;
-  --surface-3: #e6ddc9;
-  --text: #1b2230;
-  --text-soft: #6b7180;
-  --border: #e2dac9;
-  --primary: #2f4858;
-  --primary-dark: #223642;
-  --primary-soft: #e6ecec;
-  --on-primary: #fbf8f1;
-  --accent: #c2752e;
-  --accent-soft: #f8ead6;
-  --terracotta: #b4552d;
-  --shadow-sm: 0 10px 24px -20px rgba(27, 34, 48, .55);
-  --shadow-md: 0 30px 70px -46px rgba(27, 34, 48, .6);
-  --ring: 0 0 0 4px rgba(47, 72, 88, .16);
+  --paper: #f2efe6;
+  --paper-2: #e9e5d8;
+  --ink: #17233d;
+  --ink-soft: #55607a;
+  --ink-faint: #8d95a8;
+  --coral: #d9553c;
+  --coral-soft: #f6dfd8;
+  --line: #d7d2c2;
+  --card: #f8f6ef;
+
+  /* أسماء قديمة مستخدمة في الصفحات الداخلية لحد ما تتبني من جديد */
+  --bg: var(--paper);
+  --bg-alt: var(--paper-2);
+  --surface: var(--card);
+  --surface-2: var(--paper-2);
+  --surface-3: var(--line);
+  --text: var(--ink);
+  --text-soft: var(--ink-soft);
+  --border: var(--line);
+  --primary: var(--ink);
+  --primary-dark: var(--ink);
+  --primary-soft: var(--coral-soft);
+  --on-primary: var(--paper);
+  --accent: var(--coral);
+  --accent-soft: var(--coral-soft);
 
   --space-1: 4px;
   --space-2: 8px;
@@ -34,36 +40,28 @@
   --space-7: 56px;
   --space-8: 82px;
 
-  --radius-xs: 8px;
-  --radius-sm: 12px;
-  --radius-md: 18px;
-  --radius-lg: 28px;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
   --pill: 999px;
 
-  --container: 1160px;
-  --gutter: clamp(20px, 4.4vw, 44px);
-  --header-h: 76px;
+  --container: 1180px;
+  --gutter: clamp(20px, 5vw, 56px);
+  --header-h: 74px;
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #14181d;
-  --bg-alt: #1a1f26;
-  --surface: #1e242c;
-  --surface-2: #262d36;
-  --surface-3: #303843;
-  --text: #eef1f4;
-  --text-soft: #a3adb8;
-  --border: #333c47;
-  --primary: #9dc0cf;
-  --primary-dark: #b6d2de;
-  --primary-soft: rgba(157, 192, 207, .14);
-  --on-primary: #10171c;
-  --accent: #e0a367;
-  --accent-soft: rgba(224, 163, 103, .16);
-  --terracotta: #d98a63;
-  --shadow-sm: 0 10px 24px -20px rgba(0, 0, 0, .9);
-  --shadow-md: 0 30px 70px -46px rgba(0, 0, 0, .95);
-  --ring: 0 0 0 4px rgba(157, 192, 207, .22);
+  --paper: #101726;
+  --paper-2: #162032;
+  --ink: #eee9dc;
+  --ink-soft: #a7afc2;
+  --ink-faint: #737d92;
+  --coral: #e2714f;
+  --coral-soft: #33211d;
+  --line: #29344a;
+  --card: #151e2e;
+  --on-primary: #101726;
 }
