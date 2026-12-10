@@ -307,7 +307,7 @@ export const content = {
   "admissions": {
     "eyebrow": "Admissions",
     "title": "From the first call to a held place",
-    "subtitle": "Four clear steps, and we do not leave you waiting without an answer.",
+    "subtitle": "Four steps, and an answer within five working days.",
     "steps": [
       {
         "title": "Book a visit",
