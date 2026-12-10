@@ -8,6 +8,8 @@ export default function Home() {
   const { t } = useLang();
   const h = t.hero;
   const st = t.stages;
+  const dy = t.day;
+  const ad = t.admissions;
   const [pick, setPick] = useState(0);
   const stage = st.items[pick];
 
@@ -48,6 +50,39 @@ export default function Home() {
                 {h.secondaryCta}
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="daystrip">
+        <div className="container">
+          <p className="eyebrow">{dy.eyebrow}</p>
+          <ol className="daystrip__row">
+            {dy.moments.map((m) => (
+              <li className="daystrip__item" key={m.id}>
+                <span className="daystrip__time">{m.time}</span>
+                <span className="daystrip__dot" aria-hidden="true" />
+                <span className="daystrip__name">{m.title}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="bring">
+        <div className="container bring__grid">
+          <div>
+            <p className="eyebrow">{ad.eyebrow}</p>
+            <h2 className="bring__title">{ad.title}</h2>
+            <p className="bring__text">{ad.subtitle}</p>
+          </div>
+          <div>
+            <p className="bring__label">{ad.docsTitle}</p>
+            <ul className="bring__list">
+              {ad.docs.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

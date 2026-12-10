@@ -129,3 +129,121 @@
   .ink__path { animation: none; stroke-dashoffset: 0; }
   .hero__line { animation: none; }
 }
+
+/* The day, as times across the page. */
+.daystrip {
+  padding-block: clamp(32px, 5vw, 66px);
+  border-block-start: 1px solid var(--line);
+}
+
+.daystrip__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin: clamp(16px, 2.6vw, 26px) 0 clamp(16px, 2.4vw, 24px);
+  padding: 0;
+  list-style: none;
+}
+
+.daystrip__row::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 1.95rem;
+  height: 1px;
+  background: var(--line);
+}
+
+.daystrip__item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-inline-end: 12px;
+}
+
+.daystrip__time {
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 1.4vw, 1.15rem);
+  line-height: 1.2;
+}
+
+.daystrip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+.daystrip__name {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* Admissions, as a heading and the papers to bring. */
+.bring {
+  padding-block: clamp(30px, 4.5vw, 60px) clamp(38px, 5.5vw, 74px);
+  border-block-start: 1px solid var(--line);
+}
+
+.bring__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  gap: clamp(20px, 4vw, 64px);
+  align-items: start;
+}
+
+.bring__title {
+  margin-block-start: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  line-height: 1.5;
+}
+
+.bring__text {
+  margin-block-start: 10px;
+  max-width: 34ch;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+.bring__label {
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}
+
+.bring__list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line);
+}
+
+.bring__list li {
+  padding-block: 10px;
+  border-block-end: 1px solid var(--line);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 1100px) {
+  .daystrip__row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+
+  .daystrip__row::before {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .daystrip__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bring__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
