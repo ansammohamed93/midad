@@ -1,0 +1,32 @@
+.lh--midad { --lh-field:#c1e0f5; --lh-ink:#132a45; --lh-soft:#22405f; --lh-accent:#214f78; --lh-halo:#ddf2ff; --lh-yellow:#f5d565; }
+html[data-theme="dark"] .lh--midad { --lh-field:#14233b; --lh-ink:#f0f8ff; --lh-soft:#cde1f3; --lh-accent:#b4dfff; --lh-halo:#203c5a; }
+.lh--midad .lh__copy { padding-inline-end: 8px; }
+.lh--midad .hero__title { font-size: clamp(2.1rem, 4.1vw, 4.4rem); }
+html[dir="ltr"] .lh--midad .hero__title { font-size: clamp(2.1rem, 3.64vw, 3.95rem); }
+.lh--midad .hero__line { margin-block: .85rem 1.1rem; }
+.lh--midad .hero__pick { max-inline-size: 27rem; margin-block-end: .4rem; }
+.lh--midad .hero__pick-btn, .lh--midad .hero__pick-btn small { color: var(--lh-ink); }
+.lh--midad .hero__pick-btn { border-color: color-mix(in srgb,var(--lh-ink) 48%,transparent); }
+.lh--midad .hero__pick-btn[aria-pressed="true"], .lh--midad .hero__cta { background:var(--lh-yellow); border-color:var(--lh-yellow); color:#20230e; }
+.lh--midad .hero__pick-btn[aria-pressed="true"] small { color:#20230e; opacity:1; }
+@media(max-width:760px){
+  .lh--midad .lh__copy { padding-inline-end: max(22px,var(--gutter)); }
+  .lh--midad .hero__title, html[dir="ltr"] .lh--midad .hero__title { font-size: clamp(1.95rem,8vw,3.3rem); }
+  .lh--midad .hero__pick-btn { padding: 5px; }
+  .lh--midad .hero__cta { padding-block: 10px; }
+  .lh--midad .lh__sticky { grid-template-rows:max-content minmax(265px, 310px); }
+}
+.lh--midad { background:radial-gradient(ellipse at 35% 31%,#e1f5ff,transparent 61%),linear-gradient(155deg,#a5cee9,#c2e2f4 45%,#a1c8df 100%); }
+html[data-theme="dark"] .lh--midad { background:linear-gradient(150deg,#182d47,#14243a 63%,#101d31); }
+@media(max-width:760px){
+ html[dir="ltr"] .lh--midad .lh__sticky { grid-template-rows:max-content minmax(255px, 315px); }
+ .lh--midad .hero__actions { gap:10px 16px; }
+ .lh--midad .hero__line { line-height:1.6; }
+}
+.lh--midad .hero__title { font-size:clamp(2rem,3.72vw,4rem); text-wrap:balance; }
+html[dir="ltr"] .lh--midad .hero__title { font-size:clamp(2rem,3.17vw,3.52rem); }
+@media(min-width:761px){.lh--midad .lh__art,html[dir="ltr"] .lh--midad .lh__art{position:absolute;inset:0;mask-image:none}}
+@media(max-width:760px){.lh--midad .hero__title,html[dir="ltr"] .lh--midad .hero__title {font-size:clamp(1.9rem,7.8vw,3.3rem);}}
+@media(max-width:760px){
+  .lh--midad .lh__art,html[dir="ltr"] .lh--midad .lh__art{transform:translateY(-18px);}
+}

@@ -1,11 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useLang } from "../hooks/useLang.jsx";
-import InkStroke from "../components/InkStroke.jsx";
 import "../styles/home.css";
+import LightHero from "../hero/LightHero.jsx";
+import { site } from "../hero/midad.js";
+import { useTheme } from "../hooks/useTheme.jsx";
+import "../hero/midad.css";
 
 export default function Home() {
-  const { t } = useLang();
+  const { t, dir } = useLang();
+  const { isDark } = useTheme();
   const h = t.hero;
   const st = t.stages;
   const dy = t.day;
@@ -15,17 +19,13 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero__grid">
-          <div className="hero__block">
+      <LightHero site={site} dark={isDark} rtl={dir === "rtl"}>
             <p className="hero__kicker">{h.badge}</p>
 
             <h1 className="hero__title">
               {h.title}
               <em>{h.titleAccent}</em>
             </h1>
-
-            <InkStroke stage={pick} />
 
             <p className="hero__line" key={stage.id}>{stage.text}</p>
 
@@ -50,9 +50,7 @@ export default function Home() {
                 {h.secondaryCta}
               </a>
             </div>
-          </div>
-        </div>
-      </section>
+      </LightHero>
 
       <section className="daystrip">
         <div className="container">
