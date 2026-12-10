@@ -63,7 +63,7 @@ export default function Stage() {
 
       <div className="container stagedetail__next">
         <span>{isAr ? "المرحلة اللي بعدها" : "Next stage"}</span>
-        <Link to={`/stages/${next.id}`}>{next.name} ←</Link>
+        <Link to={`/stages/${next.id}`}>{next.name} {isAr ? "←" : "→"}</Link>
       </div>
     </article>
   );
