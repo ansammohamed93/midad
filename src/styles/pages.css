@@ -53,3 +53,6 @@
   .steps { grid-template-columns: minmax(0, 1fr); }
   .visitbox__form form { grid-template-columns: minmax(0, 1fr); }
 }
+
+.visitbox__cta p { margin: 0 0 12px; }
+.visitbox__cta .btn { margin-block-start: 4px; }

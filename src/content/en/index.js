@@ -354,31 +354,8 @@ export const content = {
     ],
     "asideNote": "If none of these times suit you, message us on WhatsApp and we will arrange another.",
     "form": {
-      "name": "Parent name",
-      "namePlaceholder": "For example: Mona Abdelrahman",
-      "phone": "Mobile number",
-      "phonePlaceholder": "01xxxxxxxxx",
-      "child": "Child's name",
-      "childPlaceholder": "Child's name (optional)",
-      "stage": "Stage",
-      "stagePlaceholder": "Choose a stage",
-      "date": "Visit date",
-      "time": "Preferred time",
-      "timePlaceholder": "Choose a time",
-      "note": "Anything we should know?",
-      "notePlaceholder": "For example: my child has a peanut allergy",
-      "submit": "Send the visit request",
-      "submitting": "Sending...",
-      "required": "Required",
-      "invalidPhone": "Enter a valid Egyptian mobile number (11 digits, starting 01)",
-      "invalidDate": "Pick a weekday from tomorrow onward (Sunday to Thursday)",
-      "slots": [
-        "10:00 AM",
-        "10:30 AM",
-        "11:00 AM",
-        "11:30 AM",
-        "12:00 PM"
-      ],
+      "cta": "Book a visit on WhatsApp",
+      "ctaNote": "Send us the child's name and the stage you are asking about on WhatsApp, and we will set the visit time with you.",
       "whatsappIntro": "Hello, I would like to book a visit to Midad School."
     },
     "success": {
