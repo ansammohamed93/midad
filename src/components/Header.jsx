@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "../hooks/useLang.jsx";
 import { useTheme } from "../hooks/useTheme.jsx";
 import { useScrolled } from "../hooks/useScrolled.js";
+import { site } from "../content/site.js";
 import "../styles/header.css";
 
 const ROUTES = [
@@ -10,23 +11,28 @@ const ROUTES = [
   ["stages", "/stages"],
   ["day", "/day"],
   ["admissions", "/admissions"],
-  ["contact", "/contact"]
+  ["visit", "/visit"],
 ];
 
 export default function Header() {
-  const { t, toggle, isAr } = useLang();
+  const { t, isAr, toggle } = useLang();
   const { isDark, toggle: toggleTheme } = useTheme();
-  const scrolled = useScrolled(10);
+  const scrolled = useScrolled(14);
   const [open, setOpen] = useState(false);
   const headerRef = useRef(null);
   const { pathname } = useLocation();
+  const overHero = pathname === "/" && !scrolled;
 
-  // القائمة بتقفل لوحدها: سكرول، تغيير صفحة، Escape، أو ضغط براها.
+  // القايمة بتقفل لوحدها: سكرول، تغيير صفحة، Escape، أو ضغط براها.
   useEffect(() => {
     if (!open) return;
     const close = () => setOpen(false);
-    const onKey = (e) => { if (e.key === "Escape") close(); };
-    const onDown = (e) => { if (headerRef.current && !headerRef.current.contains(e.target)) close(); };
+    const onKey = (event) => {
+      if (event.key === "Escape") close();
+    };
+    const onDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) close();
+    };
     window.addEventListener("scroll", close, { passive: true });
     window.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onDown);
@@ -37,15 +43,24 @@ export default function Header() {
     };
   }, [open]);
 
-  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   return (
-    <header className={"header " + (scrolled ? "is-scrolled" : "")} ref={headerRef}>
+    <header
+      ref={headerRef}
+      className={["header", scrolled ? "is-solid" : "", overHero ? "is-over" : ""].join(" ").trim()}
+    >
       <div className="container header__inner">
         <Link to="/" className="header__brand" onClick={() => setOpen(false)}>
-          <span className="header__mark" aria-hidden="true">م</span>
-          <span>
-            <strong>{isAr ? t.common.name : t.common.nameEn}</strong>
+          <span className="header__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M4 20 15.5 6.4a2.6 2.6 0 0 1 3.9 3.4L8.3 21 3 22.4Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span className="header__name">
+            <strong>{t.common.name}</strong>
             <small>{t.common.suffix}</small>
           </span>
         </Link>
@@ -62,9 +77,9 @@ export default function Header() {
               {t.nav[key]}
             </NavLink>
           ))}
-          <Link to="/admissions" className="btn btn--primary header__nav-cta" onClick={() => setOpen(false)}>
-            {t.common.book}
-          </Link>
+          <a className="btn btn--sun btn--sm header__nav-cta" href={site.visit} target="_blank" rel="noreferrer">
+            {t.common.visit}
+          </a>
         </nav>
 
         <div className="header__tools">
@@ -79,25 +94,28 @@ export default function Header() {
             aria-label={isDark ? t.common.themeToLight : t.common.themeToDark}
           >
             {isDark ? (
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4.2" />
                 <path d="M12 3.2v1.6M12 19.2v1.6M3.2 12h1.6M19.2 12h1.6M5.8 5.8l1.1 1.1M17.1 17.1l1.1 1.1M18.2 5.8l-1.1 1.1M6.9 17.1l-1.1 1.1" />
               </svg>
             ) : (
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M20.6 14.4A8.6 8.6 0 1 1 9.6 3.4a7 7 0 0 0 11 11Z" />
               </svg>
             )}
           </button>
-          <Link to="/admissions" className="btn btn--primary btn--sm">{t.common.book}</Link>
+          <a className="btn btn--sun btn--sm header__cta" href={site.visit} target="_blank" rel="noreferrer">
+            {t.common.visit}
+          </a>
           <button
             type="button"
             className="header__burger"
             aria-expanded={open}
             aria-label={t.common.menu}
-            onClick={() => setOpen((o) => !o)}
+            onClick={() => setOpen((value) => !value)}
           >
-            <span /> <span /> <span />
+            <span />
+            <span />
           </button>
         </div>
       </div>

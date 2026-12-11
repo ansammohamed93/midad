@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { content as ar } from "../content/ar/index.js";
-import { content as en } from "../content/en/index.js";
+import { copy as ar } from "../content/ar/index.js";
+import { copy as en } from "../content/en/index.js";
 
 const LangContext = createContext(null);
 const STORE_KEY = "midad:lang";
@@ -11,13 +11,12 @@ export function LangProvider({ children }) {
     return window.localStorage.getItem(STORE_KEY) || "ar";
   });
 
-  // A detail page sets its own title; null means the site's base title.
+  // صفحة المرحلة بتحط عنوانها بنفسها؛ null معناها عنوان الموقع الأساسي.
   const [pageTitle, setPageTitle] = useState(null);
 
   useEffect(() => {
-    const dir = lang === "ar" ? "rtl" : "ltr";
     document.documentElement.lang = lang;
-    document.documentElement.dir = dir;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = pageTitle || (lang === "ar" ? ar : en).meta.title;
     window.localStorage.setItem(STORE_KEY, lang);
   }, [lang, pageTitle]);

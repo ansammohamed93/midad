@@ -1,67 +1,42 @@
 import { Link } from "react-router-dom";
+import PageHead from "../components/PageHead.jsx";
+import Reveal from "../motion/Reveal.jsx";
+import { STAGE_PHOTO, SCENES } from "../content/photos.js";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
-import { photo } from "../content/photos.js";
-import Reveal from "../components/Reveal.jsx";
-import "../styles/stages.css";
+import "../styles/stages-page.css";
 
 export default function Stages() {
   const { t } = useLang();
   const s = t.stages;
-  usePageTitle(t.meta.title + " · " + s.eyebrow);
+  usePageTitle(`${s.title} — ${t.common.name}`);
 
   return (
     <>
-      <section className="pagehead">
-        <div className="container pagehead__inner">
-          <span className="eyebrow">{s.eyebrow}</span>
-          <h1>{s.title}</h1>
-          <p>{s.subtitle}</p>
-        </div>
-      </section>
+      <PageHead eyebrow={s.eyebrow} title={s.title} line={s.note} photo={SCENES.library} />
 
       <section className="section">
         <div className="container">
-          <div className="stagelist">
-            {s.items.map((it, i) => (
-              <Reveal key={it.id} delay={i * 70}>
-                <article className="stagerow">
-                  <div className="stagerow__media">
-                    <img src={photo(it.image)} alt={it.alt} loading="lazy" />
-                  </div>
-                  <div className="stagerow__body">
-                    <span className="stagerow__age">{it.age}</span>
-                    <h2>{it.name}</h2>
-                    <p>{it.text}</p>
-                    <dl className="stagerow__facts">
-                      <div>
-                        <dt>{s.ageLabel}</dt>
-                        <dd dir="auto">{it.age}</dd>
-                      </div>
-                      <div>
-                        <dt>{s.sizeLabel}</dt>
-                        <dd>{it.size}</dd>
-                      </div>
-                      <div>
-                        <dt>{s.ratioLabel}</dt>
-                        <dd dir="ltr">{it.ratio}</dd>
-                      </div>
-                    </dl>
-                    <ul className="stagerow__tags">
-                      {it.tags.map((tg) => <li key={tg}>{tg}</li>)}
-                    </ul>
-                    <div className="stagerow__actions">
-                      <Link to={`/stages/${it.id}`} className="btn btn--primary">{s.cta}</Link>
-                      <Link to={`/stages/${it.id}`} className="link-arrow">
-                        {t.stages.detail}
-                      </Link>
-                    </div>
-                  </div>
-                </article>
+          <ul className="stage-rows">
+            {s.items.map((stage, index) => (
+              <Reveal as="li" className="stage-row" key={stage.slug} delay={index * 70}>
+                <Link to={`/stages/${stage.slug}`} className="stage-row__link">
+                  <span className="stage-row__photo photo">
+                    <img src={STAGE_PHOTO[stage.slug]} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span className="stage-row__body">
+                    <span className="stage-row__age">{stage.age}</span>
+                    <strong>{stage.name}</strong>
+                    <span className="stage-row__line">{stage.line}</span>
+                    <span className="stage-row__meta">{stage.groups}</span>
+                  </span>
+                  <span className="stage-row__more">
+                    <i />
+                  </span>
+                </Link>
               </Reveal>
             ))}
-          </div>
-          <p className="section__note">{s.note}</p>
+          </ul>
         </div>
       </section>
     </>

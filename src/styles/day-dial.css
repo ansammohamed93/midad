@@ -1,0 +1,199 @@
+/* اليوم كقرص ساعة: السكرول بيلف العقرب، والصورة والكلام بيتغيروا معاه. */
+.dial {
+  --stage: 330vh;
+  --k: calc(var(--p, 0) * 8);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.dial .stage__pin {
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+}
+
+.dial__inner {
+  display: grid;
+  gap: clamp(16px, 3vh, 34px);
+  padding-block: calc(var(--header-h) + 4vh) clamp(24px, 5vh, 56px);
+}
+
+.dial__head {
+  display: grid;
+  gap: 8px;
+  max-width: 60ch;
+}
+.dial__title {
+  font-size: clamp(1.7rem, 3.4vw, 3rem);
+  font-weight: 800;
+}
+.dial__hint {
+  font-size: .9rem;
+  color: rgba(234, 241, 250, .6);
+}
+
+.dial__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: clamp(18px, 2.6vw, 40px);
+}
+
+/* الصورة وكلامها تحتها، والكلام بيتغير مع العقرب */
+.dial__panel {
+  display: grid;
+  gap: clamp(12px, 1.6vw, 18px);
+  max-width: 420px;
+}
+.dial__frames {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 52vh;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0b1a2d;
+}
+.dial__frames figure {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: calc(clamp(0, (var(--k) - var(--i)) * 14, 1) - clamp(0, (var(--k) - var(--i) - .94) * 14, 1));
+}
+.dial__frames img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1.07 - clamp(0, calc(var(--k) - var(--i)), 1) * .07));
+}
+
+.dial__labels {
+  position: relative;
+  display: grid;
+  min-height: 118px;
+}
+.dial__label {
+  grid-area: 1 / 1;
+  align-self: start;
+  display: grid;
+  gap: 6px;
+  opacity: calc(clamp(0, (var(--k) - var(--i)) * 14, 1) - clamp(0, (var(--k) - var(--i) - .94) * 14, 1));
+}
+.dial__label-num {
+  font-size: .74rem;
+  letter-spacing: .16em;
+  color: var(--sun);
+  font-variant-numeric: tabular-nums;
+}
+.dial__label h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+}
+.dial__label p {
+  color: rgba(234, 241, 250, .74);
+  max-width: 34ch;
+  font-size: .96rem;
+}
+
+.dial__wheel {
+  position: relative;
+  aspect-ratio: 1;
+  width: clamp(210px, 22vw, 300px);
+  display: grid;
+  place-items: center;
+}
+.dial__face {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.dial__ring {
+  fill: none;
+  stroke: rgba(234, 241, 250, .18);
+  stroke-width: 1.4;
+}
+.dial__ring--inner {
+  stroke: rgba(234, 241, 250, .09);
+}
+.dial__tick {
+  stroke: var(--sun);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: calc(.16 + clamp(0, (var(--k) - var(--i) + .2) * 4, 1) * .84 - clamp(0, (var(--k) - var(--i) - .8) * 4, 1) * .84);
+}
+.dial__hand {
+  transform: rotate(calc(-140deg + var(--p, 0) * 280deg));
+  transform-origin: 200px 200px;
+  fill: var(--sun);
+  stroke: var(--sun);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.dial__hand circle {
+  stroke: none;
+}
+
+/* ساعات اليوم على جنب: اللي إحنا فيه هو الملوّن */
+.dial__times {
+  display: grid;
+  gap: 6px;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(234, 241, 250, .92);
+}
+.dial__times li {
+  opacity: calc(.26 + clamp(0, (var(--k) - var(--i) + .1) * 8, 1) * .74 - clamp(0, (var(--k) - var(--i) - .9) * 8, 1) * .74);
+  transition: color .2s linear;
+}
+.dial__times li:nth-child(odd) {
+  padding-inline-start: 10px;
+}
+
+.dial__more {
+  justify-self: start;
+  color: var(--on-ink);
+}
+
+@media (max-width: 1000px) {
+  .dial__body {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+  }
+  .dial__times {
+    display: none;
+  }
+  .dial__frames {
+    max-height: 40vh;
+  }
+}
+
+@media (max-width: 760px) {
+  .dial__body {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .dial__wheel {
+    order: -1;
+    width: min(46vw, 200px);
+    justify-self: center;
+  }
+  .dial__frames {
+    aspect-ratio: 16 / 11;
+    max-height: none;
+  }
+  .dial__labels {
+    min-height: 104px;
+  }
+  .dial__title {
+    font-size: 1.5rem;
+  }
+  .dial__label h3 {
+    font-size: 1.24rem;
+  }
+  .dial__label p {
+    font-size: .9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dial__hand {
+    transform: rotate(0deg);
+  }
+}

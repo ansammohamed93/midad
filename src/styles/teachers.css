@@ -1,0 +1,48 @@
+.teachers {
+  padding-block-start: 0;
+}
+.teachers__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 26px);
+}
+.teacher__photo {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius);
+  filter: saturate(.92);
+  transition: filter .5s var(--ease), transform .8s var(--ease-out);
+}
+.teacher:hover .teacher__photo {
+  filter: none;
+  transform: translateY(-4px);
+}
+.teacher__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 12px;
+}
+.teacher__meta strong {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+.teacher__meta span {
+  font-size: .84rem;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .teachers__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .teacher:last-child {
+    grid-column: span 2;
+  }
+  .teacher:last-child .teacher__photo {
+    aspect-ratio: 16 / 10;
+  }
+}

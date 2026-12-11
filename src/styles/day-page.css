@@ -1,0 +1,58 @@
+.day-list {
+  display: grid;
+  gap: 0;
+}
+.day-row {
+  display: grid;
+  grid-template-columns: 90px 200px minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 44px);
+  padding-block: clamp(16px, 2.4vw, 26px);
+  border-block-start: 1px solid var(--line);
+}
+.day-row:last-child {
+  border-block-end: 1px solid var(--line);
+}
+.day-row__time {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.day-row__photo {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+}
+.day-row__body {
+  display: grid;
+  gap: 4px;
+}
+.day-row__body strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+}
+.day-row__body span {
+  color: var(--muted);
+  font-size: .98rem;
+  max-width: 44ch;
+}
+
+@media (max-width: 720px) {
+  .day-row {
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-areas: "time photo" "body body";
+    gap: 12px;
+  }
+  .day-row__time {
+    grid-area: time;
+  }
+  .day-row__photo {
+    grid-area: photo;
+  }
+  .day-row__body {
+    grid-area: body;
+  }
+}

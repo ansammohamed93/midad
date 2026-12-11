@@ -1,70 +1,57 @@
-import { Link, useParams, Navigate } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import PageHead from "../components/PageHead.jsx";
+import Reveal from "../motion/Reveal.jsx";
+import { STAGE_PHOTO } from "../content/photos.js";
+import { site } from "../content/site.js";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
-import { photo } from "../content/photos.js";
-import "../styles/stages.css";
+import "../styles/stage-page.css";
 
 export default function Stage() {
-  const { t, isAr } = useLang();
   const { slug } = useParams();
-  const items = t.stages.items;
-  const i = items.findIndex((s) => s.id === slug);
-  const stage = items[i];
-
-  usePageTitle(stage ? stage.name + " · " + (isAr ? t.common.name : t.common.nameEn) : null);
-
-  if (!stage) return <Navigate to="/stages" replace />;
-
-  const next = items[(i + 1) % items.length];
+  const { t } = useLang();
+  const stage = t.stages.items.find((item) => item.slug === slug) || t.stages.items[0];
+  usePageTitle(`${stage.name} — ${t.common.name}`);
 
   return (
-    <article className="stagedetail">
-      <div className="container stagedetail__top">
-        <Link to="/stages" className="stagedetail__back">← {t.nav.stages}</Link>
-        <span className="eyebrow">{stage.age}</span>
-        <h1>{stage.name}</h1>
-        <p className="stagedetail__lead">{stage.text}</p>
-      </div>
+    <>
+      <PageHead eyebrow={stage.age} title={stage.name} line={stage.line} photo={STAGE_PHOTO[stage.slug]} />
 
-      <div className="container">
-        <figure className="stagedetail__photo">
-          <img src={photo(stage.image)} alt={stage.alt} />
-        </figure>
-      </div>
+      <section className="section stage-page">
+        <div className="container stage-page__grid">
+          <div className="stage-page__block">
+            <h2>{t.day.eyebrow}</h2>
+            <ul className="stage-page__day">
+              {stage.day.map((line, index) => (
+                <Reveal as="li" key={line} delay={index * 60}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <strong>{line}</strong>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
 
-      <div className="container stagedetail__grid">
-        <dl className="stagedetail__facts">
-          <div>
-            <dt>{t.stages.ageLabel}</dt>
-            <dd>{stage.age}</dd>
-          </div>
-          <div>
-            <dt>{t.stages.sizeLabel}</dt>
-            <dd>{stage.size}</dd>
-          </div>
-          <div>
-            <dt>{t.stages.ratioLabel}</dt>
-            <dd>{stage.ratio}</dd>
-          </div>
-        </dl>
-
-        <div className="stagedetail__side">
-          <h2>{isAr ? "بيتعلم إيه في المرحلة دي" : "What this stage builds"}</h2>
-          <ul className="stagedetail__tags">
-            {stage.tags.map((tg) => <li key={tg}>{tg}</li>)}
-          </ul>
-          <p>{t.day.subtitle}</p>
-          <div className="stagedetail__actions">
-            <Link to="/day" className="btn btn--ghost">{t.nav.day}</Link>
-            <Link to="/admissions" className="btn btn--primary">{t.stages.cta}</Link>
+          <div className="stage-page__block">
+            <h2>{t.approach.eyebrow}</h2>
+            <ul className="stage-page__learn">
+              {stage.learn.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+            <p className="stage-page__groups">{stage.groups}</p>
+            <a className="btn btn--sun" href={site.visit} target="_blank" rel="noreferrer">
+              {t.common.visit}
+            </a>
           </div>
         </div>
-      </div>
 
-      <div className="container stagedetail__next">
-        <span>{isAr ? "المرحلة اللي بعدها" : "Next stage"}</span>
-        <Link to={`/stages/${next.id}`}>{next.name} {isAr ? "←" : "→"}</Link>
-      </div>
-    </article>
+        <div className="container stage-page__back">
+          <Link className="morelink" to="/stages">
+            {t.nav.stages}
+            <i />
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,0 +1,42 @@
+.closing {
+  position: relative;
+  min-height: clamp(380px, 62vh, 560px);
+  display: flex;
+  align-items: flex-end;
+  overflow: clip;
+  color: #fff;
+}
+.closing__photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.closing__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(calc(1.06 + var(--v, .5) * .08)) translate3d(0, calc((var(--v, .5) - .5) * -40px), 0);
+  will-change: transform;
+}
+.closing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 17, 32, .94), rgba(7, 17, 32, .42) 58%, rgba(7, 17, 32, .18));
+}
+.closing__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: clamp(40px, 6vw, 72px);
+}
+.closing__line {
+  font-size: clamp(1.9rem, 4.4vw, 3.6rem);
+  font-weight: 800;
+  max-width: 22ch;
+  line-height: 1.12;
+}

@@ -1,8 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// The repo is published from docs/ on GitHub Pages at /midad/, so the base has
-// to match the repo name for deep links to resolve.
+// المنشور من docs/ على GitHub Pages تحت /midad/، فالـ base لازم يطابق اسم الريبو.
 export default defineConfig({
   base: "/midad/",
   plugins: [react()],

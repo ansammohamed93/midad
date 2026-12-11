@@ -1,0 +1,40 @@
+.visit-page__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 70px);
+}
+.visit-page__block {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  align-content: start;
+}
+.visit-page__block h2 {
+  font-size: .78rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+.visit-page__address {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-family: var(--font-display);
+  font-weight: 700;
+  max-width: 22ch;
+  line-height: 1.35;
+}
+.visit-page__hours {
+  display: grid;
+  gap: 6px;
+  font-size: 1.02rem;
+}
+.visit-page__cta {
+  margin-block-start: 8px;
+}
+
+@media (max-width: 720px) {
+  .visit-page__grid {
+    grid-template-columns: 1fr;
+  }
+}

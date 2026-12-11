@@ -1,0 +1,22 @@
+.page-head {
+  padding-block-start: calc(var(--header-h) + clamp(40px, 8vh, 92px));
+}
+.page-head__inner {
+  display: grid;
+  gap: 12px;
+  padding-block-end: clamp(26px, 4vw, 46px);
+}
+.page-head__title {
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+}
+.page-head__line {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.14rem);
+}
+.page-head__photo {
+  height: clamp(240px, 42vh, 460px);
+  border-radius: 0;
+}
