@@ -8,10 +8,9 @@ import "../styles/day-dial.css";
 
 // "10:45" ← دقايق من نص الليل. أي ساعة أقل من 7 يبقى بعد الضهر.
 function minutesOf(text) {
-  const [h, m] = text.split(":");
-  const num = (part) => [...part].reduce((sum, ch) => sum * 10 + Math.max(0, AR.indexOf(ch)), 0);
-  const hour = num(h) < 7 ? num(h) + 12 : num(h);
-  return hour * 60 + num(m);
+  const [h, m] = text.split(":").map((part) => Number(part));
+  const hour = h < 7 ? h + 12 : h;
+  return hour * 60 + m;
 }
 
 // زاوية الساعة على قرص 12 ساعة، من فوق ومع عقارب الساعة.
