@@ -52,6 +52,19 @@ export default function Stage() {
           </Link>
         </div>
       </section>
+
+      <section className="stage-page__band">
+        <div className="stage-page__band-photo photo">
+          <img src={STAGE_PHOTO[stage.slug]} alt="" loading="lazy" decoding="async" />
+        </div>
+        <div className="container stage-page__band-body">
+          <h2>{stage.name}</h2>
+          <p>{stage.line}</p>
+          <a className="btn btn--sun" href={site.visit} target="_blank" rel="noreferrer">
+            {t.common.visit}
+          </a>
+        </div>
+      </section>
     </>
   );
 }

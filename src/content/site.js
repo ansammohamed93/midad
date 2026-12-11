@@ -7,7 +7,7 @@ export const site = {
   map: "https://maps.google.com/?q=Smouha,+Alexandria,+Egypt",
   addressAr: "٧ شارع مصطفى كامل، سموحة، الإسكندرية",
   addressEn: "7 Mostafa Kamel St, Smouha, Alexandria",
-  hoursAr: ["الأحد – الخميس · ٧:٣٠ الصبح — ٤ العصر", "الزيارات · ١٠ — ١٢"],
+  hoursAr: ["من الأحد للخميس، ٧:٣٠ الصبح لـ ٤ العصر", "الزيارات من ١٠ لـ ١٢"],
   hoursEn: ["Sunday – Thursday · 7:30 AM — 4 PM", "Visits · 10 — 12"],
   visit: "https://wa.me/201153982442?text=",
 };

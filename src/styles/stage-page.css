@@ -69,3 +69,44 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* شريط أسفل الصفحة: صورة المرحلة وكلمة واحدة وزرار */
+.stage-page__band {
+  position: relative;
+  min-height: clamp(320px, 52vh, 460px);
+  display: flex;
+  align-items: flex-end;
+  overflow: clip;
+  color: #fff;
+}
+.stage-page__band .stage-page__band-photo {
+  position: absolute;
+  inset: 0;
+}
+.stage-page__band-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stage-page__band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(7, 17, 32, .95), rgba(7, 17, 32, .5) 55%, rgba(7, 17, 32, .2));
+}
+.stage-page__band-body {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding-block: clamp(32px, 5vw, 60px);
+}
+.stage-page__band-body h2 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+}
+.stage-page__band-body p {
+  max-width: 34ch;
+  color: rgba(255, 255, 255, .86);
+}

@@ -80,7 +80,10 @@ export default function DayDial() {
           <ol className="dial__times">
             {d.moments.map((moment, index) => (
               <li key={moment.time} style={{ "--i": index }}>
-                <span>{moment.time}</span>
+                <span className="dial__hour">{moment.time}</span>
+                <span className="dial__hour dial__hour--on" aria-hidden="true">
+                  {moment.time}
+                </span>
               </li>
             ))}
           </ol>

@@ -141,8 +141,8 @@
   gap: 20px;
   padding: 16px 18px;
   border-radius: 16px;
-  background: rgba(7, 17, 32, .44);
-  border: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(7, 17, 32, .62);
+  border: 1px solid rgba(255, 255, 255, .22);
   backdrop-filter: blur(10px);
   font-size: .68rem;
   letter-spacing: .1em;
@@ -157,13 +157,13 @@
   transition: opacity .3s linear;
 }
 .hero__rail-item--0 {
-  opacity: calc(1 - clamp(0, calc((var(--p, 0) - .3) * 6), 1) * .68);
+  opacity: calc(1 - clamp(0, calc((var(--p, 0) - .3) * 6), 1) * .45);
 }
 .hero__rail-item--1 {
   opacity: calc(.34 + clamp(0, calc((var(--p, 0) - .32) * 14), 1) * .66 - clamp(0, calc((var(--p, 0) - .64) * 6), 1) * .66);
 }
 .hero__rail-item--2 {
-  opacity: calc(.32 + clamp(0, calc((var(--p, 0) - .66) * 14), 1) * .68);
+  opacity: calc(.55 + clamp(0, calc((var(--p, 0) - .66) * 14), 1) * .45);
 }
 .hero__rail-num {
   font-variant-numeric: tabular-nums;

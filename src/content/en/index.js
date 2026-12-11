@@ -95,12 +95,12 @@ export const copy = {
   rail: { eyebrow: "From their day", title: "Scroll, and look" },
 
   teachers: {
-    eyebrow: "The people",
-    title: "Who stands with them",
+    eyebrow: "The rooms",
+    title: "Three frames from their day",
     items: [
-      { name: "Noha", role: "Head of nursery" },
-      { name: "Mai", role: "Kindergarten" },
-      { name: "Hala", role: "Primary" },
+      { name: "Morning circle", role: "Nursery" },
+      { name: "Painting", role: "Kindergarten" },
+      { name: "Library", role: "Primary" },
     ],
   },
 

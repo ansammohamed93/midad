@@ -18,7 +18,7 @@ export const DAY_PHOTOS = [
   photo("day-2"),
   photo("rail-class"),
   photo("day-4"),
-  photo("day-3"),
+  photo("day-lunch"),
   photo("space-carpet"),
   photo("rail-teacher"),
   photo("day-5"),
