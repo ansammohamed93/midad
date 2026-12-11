@@ -6,41 +6,56 @@ import { DAY_PHOTOS } from "../content/photos.js";
 import { useLang } from "../hooks/useLang.jsx";
 import "../styles/day-dial.css";
 
-const START = -140;
-const SWEEP = 280;
+const AR = "٠١٢٣٤٥٦٧٨٩";
 
-// علامات القرص: تمن لحظات موزعة على قوس واحد.
-const TICKS = Array.from({ length: 8 }, (_, index) => {
-  const angle = ((START + (SWEEP / 8) * index) * Math.PI) / 180;
-  const outer = 168;
-  const inner = index % 2 === 0 ? 144 : 154;
-  return {
-    x1: 200 + Math.sin(angle) * inner,
-    y1: 200 - Math.cos(angle) * inner,
-    x2: 200 + Math.sin(angle) * outer,
-    y2: 200 - Math.cos(angle) * outer,
-  };
-});
+// "١٠:٤٥" ← دقايق من نص الليل. أي ساعة أقل من ٧ يبقى بعد الضهر.
+function minutesOf(text) {
+  const [h, m] = text.split(":");
+  const num = (part) => [...part].reduce((sum, ch) => sum * 10 + Math.max(0, AR.indexOf(ch)), 0);
+  const hour = num(h) < 7 ? num(h) + 12 : num(h);
+  return hour * 60 + num(m);
+}
 
-// القرص: السكرول بيلف العقرب، وكل لحظة بتفتح صورتها وكلامها في نفس اللحظة.
+// زاوية الساعة على قرص ١٢ ساعة، من فوق ومع عقارب الساعة.
+const clockAngle = (minutes) => ((minutes % 720) / 720) * 360;
+
+const polar = (angle, radius) => {
+  const rad = (angle * Math.PI) / 180;
+  return [200 + Math.sin(rad) * radius, 200 - Math.cos(rad) * radius];
+};
+
+// القرص: عقرب على الساعة الحقيقية، واللحظة اللي هو واقف عليها مكتوبة جوه الحلقة.
 export default function DayDial() {
   const { t } = useLang();
   const d = t.day;
-  // اللحظة اللي العقرب واقف عليها: رقم واحد بيحرك العقرب واللون والكلام،
-  // عشان الساعة واللي مكتوب ما يختلفوش أبداً.
+  const count = d.moments.length;
   const [active, setActive] = useState(0);
+  const [hand, setHand] = useState(0);
+
+  // الزوايا متسلسلة: لو الساعة رجعت لورا (١٢ بعد ١٠:٤٥) بنكمّل لفة، مش بنرجع.
+  const angles = (() => {
+    const out = [];
+    d.moments.forEach((moment, index) => {
+      const raw = clockAngle(minutesOf(moment.time));
+      out.push(index === 0 ? raw : out[index - 1] + ((raw - (out[index - 1] % 360) + 360) % 360));
+    });
+    return out;
+  })();
 
   useEffect(() => {
     const el = document.querySelector(".dial");
     if (!el) return;
-    const count = d.moments.length;
     const read = () => {
       const k = stageProgress(el) * count;
-      el.style.setProperty("--k", k.toFixed(3));
-      setActive(Math.min(count - 1, Math.max(0, Math.round(k))));
+      const index = Math.min(count - 1, Math.max(0, Math.round(k)));
+      const from = Math.min(count - 1, Math.max(0, Math.floor(k)));
+      const to = Math.min(count - 1, from + 1);
+      const frac = Math.min(1, Math.max(0, k - from));
+      setActive(index);
+      setHand(angles[from] + (angles[to] - angles[from]) * frac);
     };
     return onFrame(read);
-  }, [d.moments.length]);
+  }, [count]);
 
   return (
     <ScrollStage className="dial" height={330} label={d.title}>
@@ -75,23 +90,39 @@ export default function DayDial() {
           <div className="dial__wheel" aria-hidden="true">
             <svg viewBox="0 0 400 400" className="dial__face">
               <circle className="dial__ring" cx="200" cy="200" r="170" />
-              <circle className="dial__ring dial__ring--inner" cx="200" cy="200" r="118" />
-              {TICKS.map((tick, index) => (
-                <line
-                  key={index}
-                  className="dial__tick"
-                  data-on={index === active}
-                  x1={tick.x1}
-                  y1={tick.y1}
-                  x2={tick.x2}
-                  y2={tick.y2}
-                />
-              ))}
-              <g className="dial__hand">
-                <line x1="200" y1="200" x2="200" y2="66" />
-                <circle cx="200" cy="200" r="7" />
+              <circle className="dial__ring dial__ring--inner" cx="200" cy="200" r="104" />
+              {Array.from({ length: 12 }, (_, hour) => {
+                const [x, y] = polar(hour * 30, 140);
+                return (
+                  <text className="dial__hournum" key={hour} x={x} y={y + 4.5} textAnchor="middle">
+                    {hour === 0 ? "١٢" : AR[hour]}
+                  </text>
+                );
+              })}
+              {angles.map((angle, index) => {
+                const [x1, y1] = polar(angle, index === active ? 146 : 154);
+                const [x2, y2] = polar(angle, 170);
+                return (
+                  <line
+                    key={index}
+                    className="dial__tick"
+                    data-on={index === active}
+                    x1={x1}
+                    y1={y1}
+                    x2={x2}
+                    y2={y2}
+                  />
+                );
+              })}
+              <g className="dial__hand" style={{ "--hand": `${hand}deg` }}>
+                <line x1="200" y1="144" x2="200" y2="62" />
               </g>
             </svg>
+
+            <div className="dial__readout">
+              <span className="dial__readout-time">{d.moments[active].time}</span>
+              <span className="dial__readout-name">{d.moments[active].name}</span>
+            </div>
           </div>
 
           <ol className="dial__times">

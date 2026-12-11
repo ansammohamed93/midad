@@ -4,7 +4,7 @@
 }
 .day-row {
   display: grid;
-  grid-template-columns: 90px 200px minmax(0, 1fr);
+  grid-template-columns: minmax(84px, auto) minmax(0, 1fr) clamp(180px, 22vw, 300px);
   align-items: center;
   gap: clamp(16px, 3vw, 44px);
   padding-block: clamp(16px, 2.4vw, 26px);
@@ -45,9 +45,9 @@
 
 @media (max-width: 720px) {
   .day-row {
-    grid-template-columns: 64px minmax(0, 1fr);
-    grid-template-areas: "time photo" "body body";
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "time" "body" "photo";
+    gap: 10px;
   }
   .day-row__time {
     grid-area: time;

@@ -121,6 +121,31 @@
 .dial__ring--inner {
   stroke: rgba(234, 241, 250, .09);
 }
+.dial__hournum {
+  fill: #9aa0ae;
+  font-family: var(--font-display);
+  font-size: 27px;
+}
+.dial__readout {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 2px;
+  text-align: center;
+  pointer-events: none;
+}
+.dial__readout-time {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: .04em;
+}
+.dial__readout-name {
+  font-size: .82rem;
+  color: var(--sun);
+}
 .dial__tick {
   stroke: var(--sun);
   stroke-width: 2.6;
@@ -132,7 +157,7 @@
   opacity: 1;
 }
 .dial__hand {
-  transform: rotate(calc(-140deg + var(--k, 0) * 35deg));
+  transform: rotate(var(--hand, 0deg));
   transform-origin: 200px 200px;
   fill: var(--sun);
   stroke: var(--sun);

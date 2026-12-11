@@ -37,7 +37,6 @@ export default function VisitStrip() {
           <div className="visit__pin" aria-hidden="true">
             <span />
           </div>
-          <p className="visit__street">{v.address}</p>
         </Reveal>
       </div>
     </section>
