@@ -241,3 +241,10 @@ ol {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* العربي مابيعرفش الكابيتال، والتتبيع بيفك الوصلات، فالتراكينج بيترجّع طبيعي
+   في أي ليبل ممكن يشيل عربي. الإنجليزي بيفضل زي ما هو. */
+html[lang="ar"] body [class] {
+  letter-spacing: normal;
+  text-transform: none;
+}

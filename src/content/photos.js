@@ -21,14 +21,14 @@ export const BAND_PHOTO = {
 };
 
 export const DAY_PHOTOS = [
-  photo("day-1"),
-  photo("day-2"),
-  photo("rail-class"),
-  photo("day-4"),
+  photo("day-arrive"),
+  photo("day-circle"),
+  photo("day-work"),
+  photo("day-break"),
   photo("day-lunch"),
-  photo("space-carpet"),
-  photo("rail-teacher"),
-  photo("day-5"),
+  photo("day-rest"),
+  photo("day-story"),
+  photo("day-pickup"),
 ];
 
 export const RAIL = [

@@ -4,7 +4,7 @@
 }
 .day-row {
   display: grid;
-  grid-template-columns: minmax(84px, auto) minmax(0, 38ch) minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: clamp(16px, 3vw, 44px);
   padding-block: clamp(16px, 2.4vw, 26px);
@@ -17,7 +17,7 @@
   font-family: var(--font-display);
   /* الساعة بتتقري من بعيد: الصفر في الأرقام العربي نقطة صغيرة، فبنكبّرها
      ونزوّد المسافة عشان تبان. */
-  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
   font-weight: 700;
   color: var(--text);
   letter-spacing: .04em;
@@ -25,10 +25,23 @@
 }
 .day-row__photo {
   display: block;
-  aspect-ratio: 16 / 9;
-  max-height: 230px;
+  align-self: stretch;
+  min-height: 132px;
   border-radius: var(--radius);
   overflow: hidden;
+}
+.day-row__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* الوقت والاسم في عمود واحد ملزوق، والصورة هي اللي بتاخد اللي فاضل. */
+.day-row__text {
+  display: grid;
+  grid-template-columns: minmax(88px, auto) minmax(0, 34ch);
+  align-items: center;
+  gap: clamp(14px, 2vw, 32px);
 }
 .day-row__body {
   display: grid;
@@ -48,8 +61,13 @@
 @media (max-width: 720px) {
   .day-row {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "time" "body" "photo";
+    grid-template-areas: "text" "photo";
     gap: 10px;
+  }
+  .day-row__text {
+    grid-area: text;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
   }
   .day-row__time {
     grid-area: time;
@@ -62,12 +80,3 @@
   }
 }
 
-.day-row__time em {
-  display: block;
-  font-family: var(--font-body);
-  font-style: normal;
-  font-size: .72rem;
-  letter-spacing: .14em;
-  color: var(--muted);
-  opacity: .8;
-}

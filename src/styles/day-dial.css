@@ -42,12 +42,11 @@
 .dial__panel {
   display: grid;
   gap: clamp(12px, 1.6vw, 18px);
-  max-width: 420px;
 }
 .dial__frames {
   position: relative;
-  aspect-ratio: 4 / 5;
-  max-height: 52vh;
+  width: 100%;
+  height: clamp(280px, 38vh, 420px);
   border-radius: var(--radius);
   overflow: hidden;
   background: #0b1a2d;
@@ -97,7 +96,7 @@
 }
 .dial__label p {
   color: rgba(234, 241, 250, .74);
-  max-width: 34ch;
+  max-width: 52ch;
   font-size: .96rem;
 }
 
