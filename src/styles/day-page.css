@@ -15,9 +15,12 @@
 }
 .day-row__time {
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  /* الساعة بتتقري من بعيد: الصفر في الأرقام العربي نقطة صغيرة، فبنكبّرها
+     ونزوّد المسافة عشان تبان. */
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
   font-weight: 700;
-  color: var(--muted);
+  color: var(--text);
+  letter-spacing: .04em;
   font-variant-numeric: tabular-nums;
 }
 .day-row__photo {
