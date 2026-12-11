@@ -70,14 +70,8 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
   }
-  .day-row__time {
-    grid-area: time;
-  }
   .day-row__photo {
     grid-area: photo;
-  }
-  .day-row__body {
-    grid-area: body;
   }
 }
 
