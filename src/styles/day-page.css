@@ -39,13 +39,14 @@
 /* الوقت والاسم في عمود واحد ملزوق، والصورة هي اللي بتاخد اللي فاضل. */
 .day-row__text {
   display: grid;
-  grid-template-columns: minmax(88px, auto) minmax(0, 34ch);
+  grid-template-columns: auto max-content;
   align-items: center;
   gap: clamp(14px, 2vw, 32px);
 }
 .day-row__body {
   display: grid;
   gap: 4px;
+  max-width: 34ch;
 }
 .day-row__body strong {
   font-family: var(--font-display);
