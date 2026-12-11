@@ -56,7 +56,7 @@
   position: absolute;
   inset: 0;
   margin: 0;
-  opacity: calc(clamp(0, (var(--k) - var(--i)) * 14, 1) - clamp(0, (var(--k) - var(--i) - .94) * 14, 1));
+  opacity: clamp(0, (var(--k) - var(--i) + .06) * 9, 1);
 }
 .dial__frames img {
   width: 100%;
@@ -75,7 +75,7 @@
   align-self: start;
   display: grid;
   gap: 6px;
-  opacity: calc(clamp(0, (var(--k) - var(--i)) * 14, 1) - clamp(0, (var(--k) - var(--i) - .94) * 14, 1));
+  opacity: clamp(0, (var(--k) - var(--i) + .06) * 9, 1);
 }
 .dial__label-num {
   font-size: .74rem;
@@ -117,7 +117,7 @@
   stroke: var(--sun);
   stroke-width: 2.4;
   stroke-linecap: round;
-  opacity: calc(.16 + clamp(0, (var(--k) - var(--i) + .2) * 4, 1) * .84 - clamp(0, (var(--k) - var(--i) - .8) * 4, 1) * .84);
+  opacity: calc(.16 + clamp(0, (var(--k) - var(--i) + .06) * 9, 1) * .84 - clamp(0, (var(--k) - var(--i) - .94) * 9, 1) * .84);
 }
 .dial__hand {
   transform: rotate(calc(-140deg + var(--p, 0) * 280deg));
@@ -140,7 +140,7 @@
   color: rgba(234, 241, 250, .92);
 }
 .dial__times li {
-  opacity: calc(.26 + clamp(0, (var(--k) - var(--i) + .1) * 8, 1) * .74 - clamp(0, (var(--k) - var(--i) - .9) * 8, 1) * .74);
+  opacity: calc(.26 + clamp(0, (var(--k) - var(--i) + .06) * 9, 1) * .74 - clamp(0, (var(--k) - var(--i) - .94) * 9, 1) * .74);
   transition: color .2s linear;
 }
 .dial__times li:nth-child(odd) {
