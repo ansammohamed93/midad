@@ -4,7 +4,7 @@
 }
 .day-row {
   display: grid;
-  grid-template-columns: minmax(84px, auto) minmax(0, 1fr) clamp(180px, 22vw, 300px);
+  grid-template-columns: minmax(84px, auto) minmax(0, 38ch) minmax(0, 1fr);
   align-items: center;
   gap: clamp(16px, 3vw, 44px);
   padding-block: clamp(16px, 2.4vw, 26px);
@@ -25,8 +25,10 @@
 }
 .day-row__photo {
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
+  max-height: 230px;
   border-radius: var(--radius);
+  overflow: hidden;
 }
 .day-row__body {
   display: grid;
