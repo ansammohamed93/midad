@@ -6,9 +6,7 @@ import { DAY_PHOTOS } from "../content/photos.js";
 import { useLang } from "../hooks/useLang.jsx";
 import "../styles/day-dial.css";
 
-const AR = "٠١٢٣٤٥٦٧٨٩";
-
-// "١٠:٤٥" ← دقايق من نص الليل. أي ساعة أقل من ٧ يبقى بعد الضهر.
+// "10:45" ← دقايق من نص الليل. أي ساعة أقل من 7 يبقى بعد الضهر.
 function minutesOf(text) {
   const [h, m] = text.split(":");
   const num = (part) => [...part].reduce((sum, ch) => sum * 10 + Math.max(0, AR.indexOf(ch)), 0);
@@ -16,7 +14,7 @@ function minutesOf(text) {
   return hour * 60 + num(m);
 }
 
-// زاوية الساعة على قرص ١٢ ساعة، من فوق ومع عقارب الساعة.
+// زاوية الساعة على قرص 12 ساعة، من فوق ومع عقارب الساعة.
 const clockAngle = (minutes) => ((minutes % 720) / 720) * 360;
 
 const polar = (angle, radius) => {
@@ -32,7 +30,7 @@ export default function DayDial() {
   const [active, setActive] = useState(0);
   const [hand, setHand] = useState(0);
 
-  // الزوايا متسلسلة: لو الساعة رجعت لورا (١٢ بعد ١٠:٤٥) بنكمّل لفة، مش بنرجع.
+  // الزوايا متسلسلة: لو الساعة رجعت لورا (12 بعد 10:45) بنكمّل لفة، مش بنرجع.
   const angles = (() => {
     const out = [];
     d.moments.forEach((moment, index) => {
@@ -95,7 +93,7 @@ export default function DayDial() {
                 const [x, y] = polar(hour * 30, 140);
                 return (
                   <text className="dial__hournum" key={hour} x={x} y={y + 4.5} textAnchor="middle">
-                    {hour === 0 ? "١٢" : AR[hour]}
+                    {hour === 0 ? 12 : hour}
                   </text>
                 );
               })}
