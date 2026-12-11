@@ -46,7 +46,7 @@
 .day-row__body {
   display: grid;
   gap: 4px;
-  max-width: 34ch;
+  max-width: 24ch;
 }
 .day-row__body strong {
   font-family: var(--font-display);
