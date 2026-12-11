@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ScrollStage from "../motion/ScrollStage.jsx";
+import { onFrame, stageProgress } from "../motion/scroll.js";
 import { DAY_PHOTOS } from "../content/photos.js";
 import { useLang } from "../hooks/useLang.jsx";
 import "../styles/day-dial.css";
@@ -24,6 +26,21 @@ const TICKS = Array.from({ length: 8 }, (_, index) => {
 export default function DayDial() {
   const { t } = useLang();
   const d = t.day;
+  // اللحظة اللي العقرب واقف عليها: رقم واحد بيحرك العقرب واللون والكلام،
+  // عشان الساعة واللي مكتوب ما يختلفوش أبداً.
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const el = document.querySelector(".dial");
+    if (!el) return;
+    const count = d.moments.length;
+    const read = () => {
+      const k = stageProgress(el) * count;
+      el.style.setProperty("--k", k.toFixed(3));
+      setActive(Math.min(count - 1, Math.max(0, Math.round(k))));
+    };
+    return onFrame(read);
+  }, [d.moments.length]);
 
   return (
     <ScrollStage className="dial" height={330} label={d.title}>
@@ -38,7 +55,7 @@ export default function DayDial() {
           <div className="dial__panel">
             <div className="dial__frames">
               {d.moments.map((moment, index) => (
-                <figure key={moment.name} style={{ "--i": index }}>
+                <figure key={moment.name} data-on={index === active}>
                   <img src={DAY_PHOTOS[index]} alt="" loading="lazy" decoding="async" />
                 </figure>
               ))}
@@ -46,7 +63,7 @@ export default function DayDial() {
 
             <div className="dial__labels">
               {d.moments.map((moment, index) => (
-                <div className="dial__label" key={moment.name} style={{ "--i": index }}>
+                <div className="dial__label" key={moment.name} data-on={index === active}>
                   <span className="dial__label-num">{String(index + 1).padStart(2, "0")}</span>
                   <h3>{moment.name}</h3>
                   <p>{moment.line}</p>
@@ -63,7 +80,7 @@ export default function DayDial() {
                 <line
                   key={index}
                   className="dial__tick"
-                  style={{ "--i": index }}
+                  data-on={index === active}
                   x1={tick.x1}
                   y1={tick.y1}
                   x2={tick.x2}
@@ -79,9 +96,8 @@ export default function DayDial() {
 
           <ol className="dial__times">
             {d.moments.map((moment, index) => (
-              <li key={moment.time} style={{ "--i": index }}>
-                <span className="dial__hour">{moment.time}</span>
-                <span className="dial__hour dial__hour--on" aria-hidden="true">
+              <li key={moment.time}>
+                <span className={`dial__hour${index === active ? " dial__hour--on" : ""}`}>
                   {moment.time}
                 </span>
               </li>

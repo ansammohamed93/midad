@@ -1,7 +1,7 @@
 /* اليوم كقرص ساعة: السكرول بيلف العقرب، والصورة والكلام بيتغيروا معاه. */
 .dial {
   --stage: 330vh;
-  --k: calc(var(--p, 0) * 8);
+  --k: 0;
   background: var(--ink);
   color: var(--on-ink);
 }
@@ -56,13 +56,17 @@
   position: absolute;
   inset: 0;
   margin: 0;
-  opacity: calc(clamp(0, (var(--k) - var(--i) + .002) * 500, 1) - clamp(0, (var(--k) - var(--i) - .998) * 500, 1));
+  opacity: 0;
+  transition: opacity .4s var(--ease);
+}
+.dial__frames figure[data-on="true"] {
+  opacity: 1;
 }
 .dial__frames img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(calc(1.07 - clamp(0, calc(var(--k) - var(--i)), 1) * .07));
+  transform: scale(1.02);
 }
 
 .dial__labels {
@@ -75,7 +79,11 @@
   align-self: start;
   display: grid;
   gap: 6px;
-  opacity: calc(clamp(0, (var(--k) - var(--i) + .002) * 500, 1) - clamp(0, (var(--k) - var(--i) - .998) * 500, 1));
+  opacity: 0;
+  transition: opacity .4s var(--ease);
+}
+.dial__label[data-on="true"] {
+  opacity: 1;
 }
 .dial__label-num {
   font-size: .74rem;
@@ -117,10 +125,14 @@
   stroke: var(--sun);
   stroke-width: 2.6;
   stroke-linecap: round;
-  opacity: calc(.52 + clamp(0, (var(--k) - var(--i) + .06) * 9, 1) * .48 - clamp(0, (var(--k) - var(--i) - .94) * 9, 1) * .48);
+  opacity: .55;
+  transition: opacity .3s var(--ease);
+}
+.dial__tick[data-on="true"] {
+  opacity: 1;
 }
 .dial__hand {
-  transform: rotate(calc(-140deg + var(--p, 0) * 280deg));
+  transform: rotate(calc(-140deg + var(--k, 0) * 35deg));
   transform-origin: 200px 200px;
   fill: var(--sun);
   stroke: var(--sun);
@@ -153,7 +165,6 @@
   font-weight: 800;
   color: #ffffff;
   white-space: nowrap;
-  opacity: calc(clamp(0, (var(--k) - var(--i) + .06) * 9, 1) - clamp(0, (var(--k) - var(--i) - .94) * 9, 1));
 }
 
 .dial .dial__more {
@@ -226,7 +237,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dial__hand {
-    transform: rotate(0deg);
+  .dial__frames figure,
+  .dial__label,
+  .dial__tick {
+    transition: none;
   }
 }
