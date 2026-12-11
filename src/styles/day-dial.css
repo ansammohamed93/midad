@@ -56,7 +56,7 @@
   position: absolute;
   inset: 0;
   margin: 0;
-  opacity: clamp(0, (var(--k) - var(--i) + .002) * 500, 1);
+  opacity: calc(clamp(0, (var(--k) - var(--i) + .002) * 500, 1) - clamp(0, (var(--k) - var(--i) - .998) * 500, 1));
 }
 .dial__frames img {
   width: 100%;
@@ -75,7 +75,7 @@
   align-self: start;
   display: grid;
   gap: 6px;
-  opacity: clamp(0, (var(--k) - var(--i) + .002) * 500, 1);
+  opacity: calc(clamp(0, (var(--k) - var(--i) + .002) * 500, 1) - clamp(0, (var(--k) - var(--i) - .998) * 500, 1));
 }
 .dial__label-num {
   font-size: .74rem;
