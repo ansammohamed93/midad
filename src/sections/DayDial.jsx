@@ -9,7 +9,7 @@ const SWEEP = 280;
 
 // علامات القرص: تمن لحظات موزعة على قوس واحد.
 const TICKS = Array.from({ length: 8 }, (_, index) => {
-  const angle = ((START + (SWEEP / 7) * index) * Math.PI) / 180;
+  const angle = ((START + (SWEEP / 8) * index) * Math.PI) / 180;
   const outer = 168;
   const inner = index % 2 === 0 ? 144 : 154;
   return {

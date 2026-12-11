@@ -19,7 +19,10 @@ export default function Day() {
           <ol className="day-list">
             {d.moments.map((moment, index) => (
               <Reveal as="li" className="day-row" key={moment.name} delay={index * 50}>
-                <span className="day-row__time">{moment.time}</span>
+                <span className="day-row__time">
+                  <em>{String(index + 1).padStart(2, "0")}</em>
+                  {moment.time}
+                </span>
                 <span className="day-row__photo photo">
                   <img src={DAY_PHOTOS[index]} alt="" loading="lazy" decoding="async" />
                 </span>

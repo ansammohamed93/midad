@@ -13,6 +13,13 @@ export const STAGE_PHOTO = {
 };
 
 // لحظات اليوم على القرص: صورة لكل لحظة.
+// شريط أسفل صفحة المرحلة: صورة واسعة من غير شعارات على القميص.
+export const BAND_PHOTO = {
+  nursery: photo("space-carpet"),
+  kg: photo("rail-circle"),
+  primary: photo("library"),
+};
+
 export const DAY_PHOTOS = [
   photo("day-1"),
   photo("day-2"),

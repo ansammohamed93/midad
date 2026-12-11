@@ -141,7 +141,7 @@ export const copy = {
     eyebrow: "Visit",
     title: "Come at break time",
     address: "7 Mostafa Kamel St, Smouha, Alexandria",
-    hours: ["Sunday – Thursday · 7:30 AM — 4 PM", "Visits · 10 — 12"],
+    hours: ["Sunday to Thursday, 7:45 AM to 3:30 PM", "The gate stays open until 4. Visits 10 to 12"],
     cta: "Book a visit",
     map: "Map",
   },

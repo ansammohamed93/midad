@@ -56,3 +56,13 @@
     grid-area: body;
   }
 }
+
+.day-row__time em {
+  display: block;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: .72rem;
+  letter-spacing: .14em;
+  color: var(--muted);
+  opacity: .8;
+}

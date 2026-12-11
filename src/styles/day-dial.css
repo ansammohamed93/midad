@@ -177,9 +177,6 @@
   .dial__body {
     grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
   }
-  .dial__times {
-    display: none;
-  }
   .dial__frames {
     max-height: 40vh;
   }
@@ -194,6 +191,21 @@
     order: -1;
     width: min(46vw, 200px);
     justify-self: center;
+  }
+  .dial__times {
+    grid-column: 1 / -1;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(8, auto);
+    justify-content: space-between;
+    gap: 4px;
+    padding-block: 6px 2px;
+    border-block-start: 1px solid rgba(234, 241, 250, .16);
+  }
+  .dial__hour {
+    font-size: .72rem;
+  }
+  .dial__hour--on {
+    font-size: .8rem;
   }
   .dial__frames {
     aspect-ratio: 16 / 11;

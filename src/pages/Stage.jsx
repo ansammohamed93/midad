@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import PageHead from "../components/PageHead.jsx";
 import Reveal from "../motion/Reveal.jsx";
-import { STAGE_PHOTO } from "../content/photos.js";
+import { STAGE_PHOTO, BAND_PHOTO } from "../content/photos.js";
 import { site } from "../content/site.js";
 import { useLang } from "../hooks/useLang.jsx";
 import { usePageTitle } from "../hooks/usePageTitle.js";
@@ -24,7 +24,6 @@ export default function Stage() {
             <ul className="stage-page__day">
               {stage.day.map((line, index) => (
                 <Reveal as="li" key={line} delay={index * 60}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
                   <strong>{line}</strong>
                 </Reveal>
               ))}
@@ -55,7 +54,7 @@ export default function Stage() {
 
       <section className="stage-page__band">
         <div className="stage-page__band-photo photo">
-          <img src={STAGE_PHOTO[stage.slug]} alt="" loading="lazy" decoding="async" />
+          <img src={BAND_PHOTO[stage.slug]} alt="" loading="lazy" decoding="async" />
         </div>
         <div className="container stage-page__band-body">
           <h2>{stage.name}</h2>
